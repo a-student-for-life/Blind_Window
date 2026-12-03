@@ -213,7 +213,10 @@ def run(use_pilot=False):
     if rows:
         lines += rq1(rows, out) + rq2(rows) + rq3(rows, out)
     (out / "RESULTS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\n".join(lines))
+    try:                                   # Windows consoles (cp1252) cannot print the delta sign
+        print("\n".join(lines))
+    except UnicodeEncodeError:
+        print("\n".join(lines).encode("ascii", "replace").decode("ascii"))
 
 
 if __name__ == "__main__":
